@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>What is your love song?</title>
+
+<style>
+
+  body {
+
+    margin: 0;
+
+    padding: 0;
+
+    font-family: "Georgia", serif;
+
+    background: linear-gradient(180deg, #8b0000, #ff1a4b);
+
+    color: #fff;
+
+    text-align: center;
+
+    min-height: 100vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+
+    justify-content: flex-start;
+
+    overflow-x: hidden;
+
+    position: relative;
+
+  }
+
+  h1 {
+
+    font-size: 48px;
+
+    margin: 50px 0 20px;
+
+    text-shadow: 0 0 30px #ff4d6d, 0 0 50px #ff8099;
+
+  }
+
+  canvas#wheelCanvas {
+
+    margin: 40px 0;
+
+    cursor: pointer;
+
+    border-radius: 50%;
+
+    box-shadow: 0 0 50px rgba(255,0,80,0.9), 0 0 100px rgba(255,0,150,0.6) inset;
+
+    transition: box-shadow 0.3s ease;
+
+    position: relative;
+
+    z-index: 5;
+
+  }
+
+  canvas#wheelCanvas:hover {
+
+    box-shadow: 0 0 60px rgba(255,0,80,1), 0 0 120px rgba(255,0,150,0.8) inset;
+
+  }
+
+  /* Pointer triangle on top of wheel */
+
+  #pointer {
+
+    width: 0;
+
+    height: 0;
+
+    border-left: 15px solid transparent;
+
+    border-right: 15px solid transparent;
+
+    border-bottom: 30px solid #fff;
+
+    position: absolute;
+
+    top: calc(50% - 200px - 15px); /* canvas top minus pointer height */
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    filter: drop-shadow(0 0 10px #ff4d6d);
+
+    z-index: 10;
+
+  }
+
+  #song-name {
+
+    margin-top: 20px;
+
+    font-size: 24px;
+
+    font-weight: bold;
+
+    text-shadow: 0 0 20px #ff4d6d, 0 0 40px #ff80aa;
+
+  }
+
+  .buttons {
+
+    margin-top: 30px;
+
+  }
+
+  .buttons a {
+
+    display: inline-block;
+
+    margin: 10px;
+
+    padding: 14px 30px;
+
+    border-radius: 30px;
+
+    background: #fff;
+
+    color: #8b0000;
+
+    font-weight: bold;
+
+    text-decoration: none;
+
+    transition: all 0.3s ease;
+
+    box-shadow: 0 0 15px rgba(255,0,80,0.7);
+
+  }
+
+  .buttons a:hover {
+
+    background: #8b0000;
+
+    color: #fff;
+
+    box-shadow: 0 0 25px rgba(255,0,80,1);
+
+  }
+
+  /* 🌹 Roses */
+
+  .rose {
+
+    position: absolute;
+
+    width: 50px;
+
+    height: 50px;
+
+    background-image: url('https://i.imgur.com/rose-icon.png');
+
+    background-size: contain;
+
+    background-repeat: no-repeat;
+
+    animation: float 4s infinite ease-in-out alternate;
+
+    filter: drop-shadow(0 0 15px #ff4d6d);
+
+  }
+
+  .rose1 { top: 20px; left: 30px; animation-delay: 0s; }
+
+  .rose2 { top: 50px; right: 40px; animation-delay: 1s; }
+
+  .rose3 { bottom: 60px; left: 60px; animation-delay: 2s; }
+
+  .rose4 { bottom: 40px; right: 50px; animation-delay: 0.5s; }
+
+  @keyframes float {
+
+    0% { transform: translateY(0) rotate(0deg);}
+
+    50% { transform: translateY(-10px) rotate(15deg);}
+
+    100% { transform: translateY(0) rotate(-5deg);}
+
+  }
+
+  /* 💖 Floating hearts */
+
+  .heart {
+
+    position: absolute;
+
+    width: 15px;
+
+    height: 15px;
+
+    background-image: url('https://i.imgur.com/heart-icon.png');
+
+    background-size: contain;
+
+    background-repeat: no-repeat;
+
+    animation: floatHeart linear infinite;
+
+    opacity: 0.8;
+
+  }
+
+  @keyframes floatHeart {
+
+    0% { transform: translateY(0) translateX(0) rotate(0deg); opacity: 0.8; }
+
+    50% { opacity: 1; }
+
+    100% { transform: translateY(-600px) translateX(50px) rotate(360deg); opacity: 0; }
+
+  }
+
+</style>
+
+</head>
+
+<body>
+
+<h1>What is your love song?</h1>
+
+<!-- Pointer on top of wheel -->
+
+<div id="pointer"></div>
+
+<!-- Roses -->
+
+<div class="rose rose1"></div>
+
+<div class="rose rose2"></div>
+
+<div class="rose rose3"></div>
+
+<div class="rose rose4"></div>
+
+<canvas id="wheelCanvas" width="400" height="400"></canvas>
+
+<div id="song-name">Your love song is …</div>
+
+<div class="buttons">
+
+  <a href="https://open.spotify.com/prerelease/1DcxHW214MCDxXju71RbvX?si=dcb39949a3fb4c26" target="_blank">Spotify Pre-save</a>
+
+  <a href="https://music.apple.com/in/album/arirang/1868862375?ls">Apple Music Pre-add </a>
+
+</div>
+
+<script>
+
+const songs = [
+
+  "Take Two", "Your Eyes Tell", "Love Maze", "Spring Day", "Mikrokosmos",
+
+  "Black Swan", "Waste It On Me", "Fake Love", "DNA", "My Time",
+
+  "Make It Right", "Boy With Luv", "Boy in Love", "Still With You",
+
+  "Dimple", "Singularity", "Blue Side", "Heartbeat", "Serendipity",
+
+  "Just One Day", "The Truth Untold", "Coffee", "Euphoria", "For Us",
+
+  "Trivia 承 : Love", "Converse High", "Arirang"
+
+];
+
+const canvas = document.getElementById("wheelCanvas");
+
+const ctx = canvas.getContext("2d");
+
+const radius = canvas.width/2;
+
+let spinning = false;
+
+// Draw wheel with glow
+
+function drawWheel(angleOffset=0){
+
+  const anglePer = 2*Math.PI / songs.length;
+
+  for(let i=0;i<songs.length;i++){
+
+    ctx.beginPath();
+
+    ctx.moveTo(radius,radius);
+
+    ctx.arc(radius,radius,radius, angleOffset + i*anglePer, angleOffset + (i+1)*anglePer);
+
+    ctx.fillStyle = i%2==0 ? "#ff4d6d" : "#ff8080";
+
+    ctx.shadowColor = "#ff80aa";
+
+    ctx.shadowBlur = 15;
+
+    ctx.fill();
+
+    ctx.save();
+
+    ctx.translate(radius,radius);
+
+    ctx.rotate(angleOffset + (i+0.5)*anglePer);
+
+    ctx.textAlign = "right";
+
+    ctx.fillStyle = "#fff";
+
+    ctx.font = "14px Georgia";
+
+    ctx.fillText(songs[i], radius-10, 0);
+
+    ctx.restore();
+
+  }
+
+}
+
+drawWheel();
+
+canvas.addEventListener("click", spinWheel);
+
+function spinWheel(){
+
+  if(spinning) return;
+
+  spinning = true;
+
+  const spins = Math.floor(Math.random()*5)+5; 
+
+  const stopIndex = Math.floor(Math.random()*songs.length);
+
+  const anglePer = 2*Math.PI / songs.length;
+
+  const stopAngle = (2*Math.PI*spins) + (stopIndex * anglePer) + anglePer/2;
+
+  const duration = 3000;
+
+  const start = performance.now();
+
+  function animate(time){
+
+    const elapsed = time - start;
+
+    const progress = Math.min(elapsed/duration,1);
+
+    const ease = 1 - Math.pow(1-progress,3);
+
+    const angle = stopAngle * ease;
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    drawWheel(angle);
+
+    if(progress<1){
+
+      requestAnimationFrame(animate);
+
+    }else{
+
+      spinning=false;
+
+      document.getElementById("song-name").innerText = "Your love song is: " + songs[stopIndex];
+
+    }
+
+  }
+
+  requestAnimationFrame(animate);
+
+}
+
+// 💖 Floating hearts
+
+for(let i=0;i<20;i++){
+
+  let heart = document.createElement("div");
+
+  heart.classList.add("heart");
+
+  heart.style.left = Math.random()*100 + "vw";
+
+  heart.style.animationDuration = (5 + Math.random()*5) + "s";
+
+  heart.style.width = (10 + Math.random()*20) + "px";
+
+  heart.style.height = heart.style.width;
+
+  document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+
+</html>
+    
+  </body>
+  
+</html>
